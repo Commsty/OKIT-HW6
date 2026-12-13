@@ -1,0 +1,123 @@
+Working directory: /Users/comsty/yandex/hse/homework/testing_hw6
+Started UTC: 2026-12-13T12:49:35.272526+00:00
+Python: 3.12.16
+Packages: black==26.12.0, flake8==7.5.0, flake8-cognitive-complexity==0.1.0, pyrefly==1.5.3, vulture==2.16, bandit==1.9.4, pytest==8.1.1
+Source/config SHA256: 65c762d0a2473a5009dfa4aee68bc6b1a5b1fef7121abdf686869b75dfa7d7f3
+Environment: PYTHONDONTWRITEBYTECODE=1; PYTEST_ADDOPTS=-p no:cacheprovider; NO_COLOR=1
+Command: /Users/comsty/yandex/hse/.venvs/testing_hw6/bin/python -B -m pytest -ra
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.1.1, pluggy-1.7.0
+rootdir: /Users/comsty/yandex/hse/homework/testing_hw6
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.10
+collected 17 items / 4 errors
+
+==================================== ERRORS ====================================
+________ ERROR collecting tests/ru/hse/client/TestServerClientSystem.py ________
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/python.py:520: in importtestmodule
+    mod = import_path(
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/pathlib.py:584: in import_path
+    importlib.import_module(module_name)
+<python-runtime>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:178: in exec_module
+    exec(co, module.__dict__)
+tests/ru/hse/client/TestServerClientSystem.py:9: in <module>
+    from ru.hse.client.Client import Client
+src/ru/hse/client/Client.py:3: in <module>
+    from ru.hse.client.AccountManager import AccountManager
+E     File "/Users/comsty/yandex/hse/homework/testing_hw6/src/ru/hse/client/AccountManager.py", line 117
+E       def call_login(self, login: str, password: str) -> OperationResponse:
+E                                                                            ^
+E   IndentationError: unindent does not match any outer indentation level
+___ ERROR collecting tests/ru/hse/client/TestServerlessAccountManagerAuth.py ___
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/python.py:520: in importtestmodule
+    mod = import_path(
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/pathlib.py:584: in import_path
+    importlib.import_module(module_name)
+<python-runtime>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:178: in exec_module
+    exec(co, module.__dict__)
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py:6: in <module>
+    from ru.hse.client.AccountManager import AccountManager
+E     File "/Users/comsty/yandex/hse/homework/testing_hw6/src/ru/hse/client/AccountManager.py", line 117
+E       def call_login(self, login: str, password: str) -> OperationResponse:
+E                                                                            ^
+E   IndentationError: unindent does not match any outer indentation level
+_ ERROR collecting tests/ru/hse/client/TestServerlessClientIntegrationAuth.py __
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/python.py:520: in importtestmodule
+    mod = import_path(
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/pathlib.py:584: in import_path
+    importlib.import_module(module_name)
+<python-runtime>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:178: in exec_module
+    exec(co, module.__dict__)
+tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:8: in <module>
+    from ru.hse.client.AccountManager import AccountManager
+E     File "/Users/comsty/yandex/hse/homework/testing_hw6/src/ru/hse/client/AccountManager.py", line 117
+E       def call_login(self, login: str, password: str) -> OperationResponse:
+E                                                                            ^
+E   IndentationError: unindent does not match any outer indentation level
+_ ERROR collecting tests/ru/hse/client/TestServerlessClientIntegrationData.py __
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/python.py:520: in importtestmodule
+    mod = import_path(
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/pathlib.py:584: in import_path
+    importlib.import_module(module_name)
+<python-runtime>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+../../.venvs/testing_hw6/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:178: in exec_module
+    exec(co, module.__dict__)
+tests/ru/hse/client/TestServerlessClientIntegrationData.py:6: in <module>
+    from ru.hse.client.Client import Client
+src/ru/hse/client/Client.py:3: in <module>
+    from ru.hse.client.AccountManager import AccountManager
+E     File "/Users/comsty/yandex/hse/homework/testing_hw6/src/ru/hse/client/AccountManager.py", line 117
+E       def call_login(self, login: str, password: str) -> OperationResponse:
+E                                                                            ^
+E   IndentationError: unindent does not match any outer indentation level
+=========================== short test summary info ============================
+ERROR tests/ru/hse/client/TestServerClientSystem.py
+ERROR tests/ru/hse/client/TestServerlessAccountManagerAuth.py
+ERROR tests/ru/hse/client/TestServerlessClientIntegrationAuth.py
+ERROR tests/ru/hse/client/TestServerlessClientIntegrationData.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 4 errors in 0.16s ===============================
+
+Exit code: 2
+Elapsed seconds: 0.341

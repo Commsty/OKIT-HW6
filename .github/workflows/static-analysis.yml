@@ -1,0 +1,76 @@
+name: Static analysis
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_NO_CACHE_DIR: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      BLACK_CACHE_DIR: ${{ runner.temp }}/black
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install dependencies
+        run: python -m pip install --no-compile -r requirements-dev.txt
+
+      - name: Black
+        run: >-
+          python .github/run_check.py Black black --check --diff
+          src tests vulture_whitelist.py .github/run_check.py .github/check_test_warnings.py
+
+      - name: Flake8
+        run: python .github/run_check.py Flake8 flake8 src --extend-ignore=CCR001,E203 --statistics --count
+
+      - name: Cognitive complexity
+        run: python .github/run_check.py "Cognitive complexity" flake8 src --select=CCR001 --max-cognitive-complexity=7 --statistics --count
+
+      - name: Pyrefly
+        run: python .github/run_check.py Pyrefly pyrefly check --config pyrefly.toml
+
+      - name: Vulture
+        run: python .github/run_check.py Vulture vulture src vulture_whitelist.py
+
+      - name: Bandit
+        run: python .github/run_check.py Bandit bandit -r src
+
+      - name: Pytest
+        run: python .github/run_check.py Pytest python -B -m pytest -p no:cacheprovider -ra --tb=short
+
+      - name: Vulture tests
+        run: python .github/run_check.py "Vulture tests" vulture tests vulture_whitelist.py
+
+      - name: "Bandit tests: reviewed warnings"
+        run: >-
+          python .github/run_check.py "Bandit tests: reviewed warnings"
+          python .github/check_test_warnings.py
+
+      - name: Publish report
+        if: ${{ always() && hashFiles('reports/static-analysis.md') != '' }}
+        run: cat reports/static-analysis.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        if: ${{ always() && hashFiles('reports/static-analysis.md') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: static-analysis-report
+          path: reports/static-analysis.md
+          if-no-files-found: error

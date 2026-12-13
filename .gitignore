@@ -1,0 +1,10 @@
+.DS_Store
+._*
+__MACOSX/
+.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+reports/

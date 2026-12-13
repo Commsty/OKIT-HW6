@@ -1,0 +1,10 @@
+{
+  "sha256": "1a865f2ab1b326b510884ebe15381d398b528f7898ee46e8b2ae7a056408fb15",
+  "count": 222,
+  "reasons": {
+    "B101": "Assertions are pytest checks; tests run without Python optimization.",
+    "B105": "Passwords are dummy values used only in local tests.",
+    "B404": "Subprocess is needed for the Java fixture and the ping timeout test.",
+    "B603": "The fixture runs the local server JAR with Java found by which, without a shell."
+  }
+}
