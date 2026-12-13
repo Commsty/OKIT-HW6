@@ -15,7 +15,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
       PIP_NO_CACHE_DIR: "1"
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
-      BLACK_CACHE_DIR: ${{ runner.temp }}/black
+      BLACK_CACHE_DIR: /tmp/black
       NO_COLOR: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
